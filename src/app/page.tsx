@@ -1,26 +1,16 @@
 import Link from "next/link"
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
-import { HandHelping, Library, Briefcase, Users, Heart, ArrowRight, CheckCircle2 } from "lucide-react"
+import { HandHelping, Library, Briefcase, Users, CheckCircle2, ArrowRight } from "lucide-react"
 import { PlaceHolderImages } from "@/lib/placeholder-images"
+import { Navbar } from "@/components/layout/Navbar"
 
 export default function LandingPage() {
   const heroImg = PlaceHolderImages.find(img => img.id === "hero-students")
 
   return (
     <div className="flex flex-col min-h-screen">
-      <header className="px-4 lg:px-6 h-16 flex items-center border-b">
-        <Link className="flex items-center justify-center gap-2" href="/">
-          <HandHelping className="h-6 w-6 text-primary" />
-          <span className="font-headline text-xl font-bold text-primary">The Helping Society</span>
-        </Link>
-        <nav className="ml-auto flex gap-4 sm:gap-6">
-          <Link className="text-sm font-medium hover:underline underline-offset-4" href="/resources">Resources</Link>
-          <Link className="text-sm font-medium hover:underline underline-offset-4" href="/opportunities">Opportunities</Link>
-          <Link className="text-sm font-medium hover:underline underline-offset-4" href="/donate">Donate</Link>
-          <Link className="text-sm font-medium hover:underline underline-offset-4" href="/login">Login</Link>
-        </nav>
-      </header>
+      <Navbar />
       <main className="flex-1">
         <section className="w-full py-12 md:py-24 lg:py-32 xl:py-48 bg-background">
           <div className="container px-4 md:px-6 mx-auto">
@@ -96,40 +86,32 @@ export default function LandingPage() {
 
         <section className="w-full py-12 md:py-24 lg:py-32">
           <div className="container px-4 md:px-6 mx-auto">
-            <div className="grid gap-10 lg:grid-cols-2">
-              <div className="flex flex-col justify-center space-y-4">
-                <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl font-headline">The Peer-to-Peer Support Layer</h2>
-                <p className="text-muted-foreground md:text-lg">
-                  Engineering can be tough. We provide a structured, dignified channel to ask for help—whether it's academic assistance, financial aid, or emergency support.
-                </p>
-                <ul className="space-y-3">
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="h-5 w-5 text-primary" />
-                    <span>Urgent support for emergency funds or medical needs.</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="h-5 w-5 text-primary" />
-                    <span>Anonymous request options for sensitive situations.</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="h-5 w-5 text-primary" />
-                    <span>Tracked resolution from submission to completion.</span>
-                  </li>
-                </ul>
-                <div className="pt-4">
-                  <Link href="/support">
-                    <Button className="gap-2">Learn More about Support <ArrowRight className="h-4 w-4" /></Button>
-                  </Link>
+            <div className="max-w-3xl mx-auto space-y-8 text-center">
+              <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl font-headline">The Peer-to-Peer Support Layer</h2>
+              <p className="text-muted-foreground md:text-lg">
+                Engineering can be tough. We provide a structured, dignified channel to ask for help—whether it's academic assistance, mentorship, or campus-related guidance.
+              </p>
+              <div className="grid sm:grid-cols-2 gap-4 text-left">
+                <div className="flex items-start gap-2 p-4 rounded-xl border bg-card">
+                  <CheckCircle2 className="h-5 w-5 text-primary shrink-0" />
+                  <span className="text-sm">Verified academic support from senior students and alumni.</span>
+                </div>
+                <div className="flex items-start gap-2 p-4 rounded-xl border bg-card">
+                  <CheckCircle2 className="h-5 w-5 text-primary shrink-0" />
+                  <span className="text-sm">Anonymous request options for sensitive academic queries.</span>
+                </div>
+                <div className="flex items-start gap-2 p-4 rounded-xl border bg-card">
+                  <CheckCircle2 className="h-5 w-5 text-primary shrink-0" />
+                  <span className="text-sm">Tracked resolution system for student welfare concerns.</span>
+                </div>
+                <div className="flex items-start gap-2 p-4 rounded-xl border bg-card">
+                  <CheckCircle2 className="h-5 w-5 text-primary shrink-0" />
+                  <span className="text-sm">Direct connection to faculty for resource-related issues.</span>
                 </div>
               </div>
-              <div className="bg-accent rounded-2xl p-8 flex flex-col justify-center text-white space-y-6">
-                <Heart className="h-12 w-12" />
-                <h3 className="text-3xl font-bold font-headline">Building a Stronger Future Together</h3>
-                <p className="text-white/90 text-lg">
-                  Our donation fund channels contributions directly into student grants and textbook subsidies. Help us ensure every student has the tools they need to succeed.
-                </p>
-                <Link href="/donate">
-                  <Button variant="secondary" size="lg" className="w-fit">View Donation Fund</Button>
+              <div className="pt-4">
+                <Link href="/support">
+                  <Button size="lg" className="gap-2">Access Support System <ArrowRight className="h-4 w-4" /></Button>
                 </Link>
               </div>
             </div>

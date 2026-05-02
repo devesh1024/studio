@@ -43,7 +43,7 @@ export default function SupportPage() {
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div className="space-y-1">
             <h1 className="text-3xl font-bold font-headline text-primary">Support & Help System</h1>
-            <p className="text-muted-foreground">A confidential channel for urgent needs and community acts of kindness.</p>
+            <p className="text-muted-foreground">A confidential channel for academic assistance and campus guidance.</p>
           </div>
         </div>
 
@@ -61,7 +61,7 @@ export default function SupportPage() {
                       <Label htmlFor="subject">Subject</Label>
                       <Input 
                         id="subject" 
-                        placeholder="e.g. Need urgent financial aid for semester fees" 
+                        placeholder="e.g. Need clarification on Physics Sem 2 notes" 
                         value={formData.subject}
                         onChange={e => setFormData(prev => ({ ...prev, subject: e.target.value }))}
                         required 
@@ -80,8 +80,8 @@ export default function SupportPage() {
                           <Label htmlFor="standard" className="cursor-pointer font-bold">Standard Support</Label>
                         </div>
                         <div className="flex items-center space-x-2 border border-destructive/20 rounded-md p-3 flex-1 cursor-pointer hover:bg-destructive/5">
-                          <RadioGroupItem value="Emergency" id="emergency" className="text-destructive border-destructive" />
-                          <Label htmlFor="emergency" className="cursor-pointer font-bold text-destructive">Emergency Assistance</Label>
+                          <RadioGroupItem value="Priority" id="priority" className="text-destructive border-destructive" />
+                          <Label htmlFor="priority" className="cursor-pointer font-bold text-destructive">Priority Assistance</Label>
                         </div>
                       </RadioGroup>
                     </div>
@@ -90,7 +90,7 @@ export default function SupportPage() {
                       <Label htmlFor="details">Details</Label>
                       <Textarea 
                         id="details" 
-                        placeholder="Please describe your situation in detail..." 
+                        placeholder="Please describe your situation or question in detail..." 
                         className="min-h-[150px]"
                         value={formData.details}
                         onChange={e => setFormData(prev => ({ ...prev, details: e.target.value }))}
@@ -143,7 +143,7 @@ export default function SupportPage() {
               <div className="space-y-4">
                 {[
                   { q: "Who can see my requests?", a: "Only authorized administrators have access to support requests. If you check the anonymous box, even admins won't see your profile identity." },
-                  { q: "How long does it take to get a response?", a: "Emergency requests are prioritized and typically acknowledged within 24 hours. Standard requests are reviewed within 2-3 business days." }
+                  { q: "How long does it take to get a response?", a: "Priority requests are reviewed more frequently. Most queries are acknowledged within 2-3 business days." }
                 ].map((item, idx) => (
                   <Card key={idx}>
                     <CardContent className="p-4">
@@ -157,14 +157,14 @@ export default function SupportPage() {
           </div>
 
           <div className="space-y-6">
-            <Card className="bg-accent text-white border-none">
+            <Card className="bg-primary text-white border-none">
               <CardHeader>
-                <AlertTriangle className="h-10 w-10 mb-2" />
-                <CardTitle className="font-headline text-2xl">Urgent Support</CardTitle>
-                <CardDescription className="text-white/80">For critical needs such as medical emergencies or immediate safety concerns.</CardDescription>
+                <HelpCircle className="h-10 w-10 mb-2" />
+                <CardTitle className="font-headline text-2xl">Peer Guidance</CardTitle>
+                <CardDescription className="text-white/80">Connecting you with mentors and resources for academic success.</CardDescription>
               </CardHeader>
               <CardContent className="text-sm">
-                <p>If you're in immediate physical danger, please contact local emergency services or campus security directly.</p>
+                <p>Our society is built on the foundation of shared knowledge. Don't hesitate to reach out if you're struggling with a subject or need guidance on campus life.</p>
               </CardContent>
             </Card>
 
@@ -178,8 +178,8 @@ export default function SupportPage() {
                     <Heart className="h-5 w-5 text-primary" />
                   </div>
                   <div>
-                    <p className="font-bold text-sm">Community Support</p>
-                    <p className="text-xs text-muted-foreground">Non-urgent acts like finding a mentor, requesting study materials, or seeking items.</p>
+                    <p className="font-bold text-sm">Academic Help</p>
+                    <p className="text-xs text-muted-foreground">Tutoring requests, resource clarifications, and study material assistance.</p>
                   </div>
                 </div>
                 <div className="flex gap-4 items-start">
@@ -187,8 +187,8 @@ export default function SupportPage() {
                     <Clock className="h-5 w-5 text-accent" />
                   </div>
                   <div>
-                    <p className="font-bold text-sm">Academic Help</p>
-                    <p className="text-xs text-muted-foreground">Tutoring, notes sharing, and exam preparation assistance.</p>
+                    <p className="font-bold text-sm">Career Guidance</p>
+                    <p className="text-xs text-muted-foreground">Mentorship requests and advice on internship applications.</p>
                   </div>
                 </div>
               </CardContent>
