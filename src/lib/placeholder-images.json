@@ -1,3 +1,22 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-students",
+      "description": "Engineering students collaborating in a modern library",
+      "imageUrl": "https://picsum.photos/seed/helping-society-1/1200/800",
+      "imageHint": "students library"
+    },
+    {
+      "id": "resource-hub-preview",
+      "description": "Digital library interface showing academic papers",
+      "imageUrl": "https://picsum.photos/seed/helping-society-2/600/400",
+      "imageHint": "digital library"
+    },
+    {
+      "id": "community-hub-preview",
+      "description": "Students gathering in a common area",
+      "imageUrl": "https://picsum.photos/seed/helping-society-3/600/400",
+      "imageHint": "community students"
+    }
+  ]
 }
